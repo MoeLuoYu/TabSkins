@@ -19,6 +19,9 @@
 		],
 		"modmenu": [
 			"xyz.moeluoyu.tabskins.ModMenuIntegration"
+		],
+		"oneconfig:config": [
+			"xyz.moeluoyu.tabskins.oneconfig.TabSkinsOneConfig"
 		]
 	},
 	"mixins": [

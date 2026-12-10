@@ -13,6 +13,7 @@
 - 皮肤磁盘缓存，二次进入秒显
 - 正版登录 / authlib-injector 用户的自己头像直接取本地会话皮肤，无需皮肤站
 - 检测到 CustomSkinLoader 时自动让位，零冲突
+- **OneConfig 模组菜单集成**：开关、滑条、下拉全部即改即生效（无保存按钮，逐项可恢复默认）
 - ModMenu 图形化设置，保存即时生效
 - 纯客户端，单文件，不依赖 Fabric API
 
@@ -21,8 +22,12 @@
 1. Minecraft 26.4 + Fabric Loader（≥ 0.20.1）
 2. 将 `tabskins-<版本>-fabric-26.4.jar` 放入 `mods/` 目录
 
-可选：安装 [ModMenu](https://modrinth.com/mod/modmenu) 获得图形化设置界面
-（模组列表 → TabSkins → 设置）。也可直接编辑 `config/tabskins.json`。
+设置入口任选（共享同一份 `config/tabskins.json`）：
+
+- 装了 [OneConfig](https://modrinth.com/mod/oneconfig)：OneConfig 模组菜单 → TabSkins，
+  每项修改即时生效；
+- 装了 [ModMenu](https://modrinth.com/mod/modmenu)：模组列表 → TabSkins → 设置；
+- 都没有：直接编辑 `config/tabskins.json` 后重启游戏。
 
 ## 配置一览
 
@@ -42,6 +47,16 @@
 
 本模组会把服务器上看到的玩家名发送给配置中启用的皮肤服务器。介意者请自行
 精简 `sources` 并关闭 `useCustomSkinLoaderConfig`。
+
+## 构建
+
+```bash
+./gradlew build   # 产物：build/libs/tabskins-<版本>-fabric-26.4.jar
+```
+
+OneConfig 集成所需的 `libs/config-1.11.2.jar`、`libs/config-impl-1.11.2.jar`
+取自 [OneConfig](https://github.com/Polyfrost/OneConfig)（Polyfrost，仅编译期使用、不随本
+模组分发）。若删除这两个 jar，构建会自动跳过 OneConfig 集成源码，其余功能不受影响。
 
 ## 许可
 

@@ -33,11 +33,24 @@ repositories {
 	}
 }
 
+// OneConfig 配置 API（从 OneConfig 模组 jar 的嵌套 jar 提取，仅编译期使用，不打包）
+def ocApiJar = file('libs/config-1.11.2.jar')
+def ocImplJar = file('libs/config-impl-1.11.2.jar')
+def oneconfigAvailable = ocApiJar.exists() && ocImplJar.exists()
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	// ModMenu：仅编译期需要（配置界面入口点），运行时可选
 	compileOnly "com.terraformersmc:modmenu:22.0.0-rc.1"
+	if (oneconfigAvailable) {
+		compileOnly files(ocApiJar, ocImplJar)
+	}
+}
+
+// 缺少 OneConfig API jar 时跳过集成源码（保持无 OneConfig 环境可构建）
+if (!oneconfigAvailable) {
+	sourceSets.client.java.exclude('xyz/moeluoyu/tabskins/oneconfig/**')
 }
 
 processResources {

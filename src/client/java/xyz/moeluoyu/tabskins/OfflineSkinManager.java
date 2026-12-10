@@ -64,6 +64,20 @@ public final class OfflineSkinManager {
 	public static void init() {
 		Path gameDir = FabricLoader.getInstance().getGameDir();
 		instance = new OfflineSkinManager(gameDir);
+		runSyncHook();
+	}
+
+	/** OneConfig 集成钩子：配置变更后反向同步 OneConfig 菜单（未安装 OneConfig 时为 null）。 */
+	public static volatile Runnable oneConfigSyncHook;
+
+	private static void runSyncHook() {
+		Runnable hook = oneConfigSyncHook;
+		if (hook != null) {
+			try {
+				hook.run();
+			} catch (Throwable ignored) {
+			}
+		}
 	}
 
 	public static OfflineSkinManager get() {
@@ -114,6 +128,7 @@ public final class OfflineSkinManager {
 		if (old != null) {
 			old.pool.shutdownNow();
 		}
+		runSyncHook();
 	}
 
 	private String describeSources() {
