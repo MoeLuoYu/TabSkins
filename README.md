@@ -2,6 +2,8 @@
 
 让离线（offline-mode）多人服务器的 Tab 列表像正版服务器一样显示玩家头像。
 
+**下载：[Modrinth](https://modrinth.com/mod/tabskin)** · [GitHub](https://github.com/MoeLuoYu/TabSkins)
+
 在离线服务器上，Tab 列表默认完全不显示头像。装上 TabSkins 后，头像列会自动出现，
 并按玩家名从皮肤服务器加载真实头像——和你进入游戏后看到的皮肤保持一致。
 
