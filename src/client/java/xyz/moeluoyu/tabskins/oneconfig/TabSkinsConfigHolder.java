@@ -23,9 +23,6 @@ public final class TabSkinsConfigHolder extends Config {
 	@Switch(title = "读取CSL皮肤源", description = "自动复用 CustomSkinLoader 的皮肤服务器列表")
 	public static boolean useCustomSkinLoaderConfig = true;
 
-	@Switch(title = "调试日志", description = "在日志中输出皮肤拉取详情")
-	public static boolean debugLog = false;
-
 	@Dropdown(title = "皮肤模型", description = "auto = 跟随原版为该玩家选定的模型", options = {"auto", "steve", "alex"})
 	public static int model = 0;
 
@@ -53,7 +50,6 @@ public final class TabSkinsConfigHolder extends Config {
 		addCallback("forceOverride", apply);
 		addCallback("affectWorldSkins", apply);
 		addCallback("useCustomSkinLoaderConfig", apply);
-		addCallback("debugLog", apply);
 		addCallback("model", apply);
 		addCallback("cacheDays", apply);
 		addCallback("timeoutSeconds", apply);
@@ -71,7 +67,6 @@ public final class TabSkinsConfigHolder extends Config {
 		cfg.forceOverride = forceOverride;
 		cfg.affectWorldSkins = affectWorldSkins;
 		cfg.useCustomSkinLoaderConfig = useCustomSkinLoaderConfig;
-		cfg.debugLog = debugLog;
 		cfg.model = MODEL_OPTIONS[Math.max(0, Math.min(model, MODEL_OPTIONS.length - 1))];
 		cfg.cacheDays = clamp(cacheDays, 1, 365);
 		cfg.timeoutSeconds = clamp(timeoutSeconds, 1, 60);
@@ -91,7 +86,6 @@ public final class TabSkinsConfigHolder extends Config {
 		forceOverride = cfg.forceOverride;
 		affectWorldSkins = cfg.affectWorldSkins;
 		useCustomSkinLoaderConfig = cfg.useCustomSkinLoaderConfig;
-		debugLog = cfg.debugLog;
 		model = switch (cfg.model == null ? "auto" : cfg.model.toLowerCase()) {
 			case "steve" -> 1;
 			case "alex" -> 2;

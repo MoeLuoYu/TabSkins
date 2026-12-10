@@ -83,8 +83,7 @@ final class CustomSkinLoaderConfig {
 					}
 				}
 			}
-		} catch (Exception e) {
-			TabSkinsMod.LOGGER.debug("读取 CustomSkinLoader 配置失败: {}", e.toString());
+		} catch (Exception ignored) {
 		}
 		return sources;
 	}

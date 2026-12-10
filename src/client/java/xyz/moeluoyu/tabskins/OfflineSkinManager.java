@@ -97,11 +97,6 @@ public final class OfflineSkinManager {
 			thread.setDaemon(true);
 			return thread;
 		});
-		if (this.cslLoaded) {
-			TabSkinsMod.LOGGER.info("[TabSkins] 检测到 CustomSkinLoader 已加载，防冲突让位：本模组逻辑全部停用");
-		} else {
-			TabSkinsMod.LOGGER.info("[TabSkins] 皮肤源共 {} 个: {}", this.sources.size(), describeSources());
-		}
 	}
 
 	/** 本模组当前是否生效：逻辑强制开启，仅在检测到 CustomSkinLoader 时让位。 */
@@ -129,17 +124,6 @@ public final class OfflineSkinManager {
 			old.pool.shutdownNow();
 		}
 		runSyncHook();
-	}
-
-	private String describeSources() {
-		StringBuilder sb = new StringBuilder();
-		for (SkinSource source : this.sources) {
-			if (!sb.isEmpty()) {
-				sb.append(", ");
-			}
-			sb.append(source.name()).append('(').append(source.urlTemplate()).append(')');
-		}
-		return sb.toString();
 	}
 
 	private static List<SkinSource> collectSources(Path gameDir, TabSkinsConfig config) {
@@ -251,9 +235,6 @@ public final class OfflineSkinManager {
 						png = tryFetch(buildUrl(source, profile));
 					}
 					if (png != null) {
-						if (this.config.debugLog) {
-							TabSkinsMod.LOGGER.info("[TabSkins] {} 的皮肤来自 {} ({})", profile.name(), source.name(), source.urlTemplate());
-						}
 						if (!fromLocal) {
 							writeCache(cacheFile, png); // 本地源不写缓存：改文件即时生效
 						}
@@ -268,25 +249,16 @@ public final class OfflineSkinManager {
 			try {
 				image = NativeImage.read(png);
 			} catch (Exception e) {
-				if (this.config.debugLog) {
-					TabSkinsMod.LOGGER.debug("[TabSkins] {} 的皮肤不是有效 PNG: {}", key, e.toString());
-				}
 				return;
 			}
 			int width = image.getWidth();
 			int height = image.getHeight();
 			if (width != 64 || (height != 32 && height != 64)) {
 				image.close();
-				if (this.config.debugLog) {
-					TabSkinsMod.LOGGER.debug("[TabSkins] {} 的皮肤尺寸无效: {}x{}", key, width, height);
-				}
 				return;
 			}
 			ok = registerTexture(key, normalizeSkin(image), profile);
-		} catch (Throwable t) {
-			if (this.config.debugLog) {
-				TabSkinsMod.LOGGER.debug("[TabSkins] 加载 {} 失败", key, t);
-			}
+		} catch (Throwable ignored) {
 		} finally {
 			if (slot != null) {
 				slot.queued = false;
@@ -347,10 +319,7 @@ public final class OfflineSkinManager {
 			}
 			byte[] bytes = Files.readAllBytes(file);
 			return isPng(bytes) ? bytes : null;
-		} catch (Exception e) {
-			if (this.config.debugLog) {
-				TabSkinsMod.LOGGER.debug("[TabSkins] 本地皮肤读取失败 {}: {}", source.urlTemplate(), e.toString());
-			}
+		} catch (Exception ignored) {
 			return null;
 		}
 	}
@@ -420,9 +389,6 @@ public final class OfflineSkinManager {
 					return isPng(bytes) ? bytes : null;
 				}
 			} catch (Exception e) {
-				if (this.config.debugLog) {
-					TabSkinsMod.LOGGER.debug("[TabSkins] 请求失败 {}: {}", current, e.toString());
-				}
 				return null;
 			} finally {
 				if (connection != null) {
@@ -484,10 +450,7 @@ public final class OfflineSkinManager {
 		try {
 			Files.createDirectories(file.getParent());
 			Files.write(file, data);
-		} catch (IOException e) {
-			if (this.config.debugLog) {
-				TabSkinsMod.LOGGER.debug("[TabSkins] 写缓存失败: {}", e.toString());
-			}
+		} catch (IOException ignored) {
 		}
 	}
 

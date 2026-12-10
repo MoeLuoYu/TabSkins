@@ -33,9 +33,7 @@ public final class TabSkinsConfig {
 	public int retryMinutes = 5;
 	/** 并发下载线程数 */
 	public int threads = 2;
-	/** 输出调试日志 */
-	public boolean debugLog = false;
-	/** 自定义皮肤源（优先级最高，排在 CSL 列表与内置源之前）。url 支持 %s / {username} / {model} 占位符 */
+	/** 自定义皮肤源（排在 CSL 列表之后作为兜底；内置默认 minotar/crafatar）。url 支持 %s / {username} / {model} / {uuid} 占位符 */
 	public List<SourceEntry> sources = defaultSources();
 
 	public static final class SourceEntry {
@@ -113,7 +111,6 @@ public final class TabSkinsConfig {
 		c.timeoutSeconds = this.timeoutSeconds;
 		c.retryMinutes = this.retryMinutes;
 		c.threads = this.threads;
-		c.debugLog = this.debugLog;
 		List<SourceEntry> list = new ArrayList<>();
 		if (this.sources != null) {
 			for (SourceEntry e : this.sources) {

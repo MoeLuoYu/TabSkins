@@ -2,7 +2,6 @@ package xyz.moeluoyu.tabskins.oneconfig;
 
 import org.polyfrost.oneconfig.api.config.v1.ConfigEntrypoint;
 import xyz.moeluoyu.tabskins.OfflineSkinManager;
-import xyz.moeluoyu.tabskins.TabSkinsMod;
 
 /**
  * OneConfig 入口点（fabric.mod.json: "oneconfig:config"）。
@@ -14,6 +13,5 @@ public final class TabSkinsOneConfig implements ConfigEntrypoint {
 		context.register(new TabSkinsConfigHolder());
 		// ModMenu 界面保存后也反向同步 OneConfig 菜单显示
 		OfflineSkinManager.oneConfigSyncHook = TabSkinsConfigHolder::pullFromConfig;
-		TabSkinsMod.LOGGER.info("[TabSkins] 已接入 OneConfig 模组菜单（修改即时生效）");
 	}
 }

@@ -55,7 +55,6 @@ public final class TabSkinsConfigScreen extends Screen {
 		ly = addCheckbox("强制覆盖正版皮肤", left, ly, cfg.forceOverride, v -> cfg.forceOverride = v);
 		ly = addCheckbox("同时应用游戏内皮肤", left, ly, cfg.affectWorldSkins, v -> cfg.affectWorldSkins = v);
 		ly = addCheckbox("读取CSL皮肤源列表", left, ly, cfg.useCustomSkinLoaderConfig, v -> cfg.useCustomSkinLoaderConfig = v);
-		ly = addCheckbox("调试日志", left, ly, cfg.debugLog, v -> cfg.debugLog = v);
 
 		// 模型循环按钮
 		this.modelButton = Button.builder(modelLabel(cfg.model), button -> {
