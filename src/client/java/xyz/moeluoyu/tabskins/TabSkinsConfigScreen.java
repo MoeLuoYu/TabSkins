@@ -14,7 +14,7 @@ import java.util.function.IntConsumer;
 
 /**
  * 内置设置界面（通过 ModMenu → TabSkins → 设置 打开）。
- * 在配置的副本上编辑，"保存并重载"才写入文件并热重载；"取消"直接丢弃。
+ * "完成"或 ESC 退出时自动写入配置并热重载；"恢复默认"重置全部配置。
  * 注：模组逻辑强制开启；检测到 CustomSkinLoader 时强制让位——两者均无开关。
  */
 public final class TabSkinsConfigScreen extends Screen {
@@ -24,6 +24,7 @@ public final class TabSkinsConfigScreen extends Screen {
 	private TabSkinsConfig work;
 	private final List<IntRow> intRows = new ArrayList<>();
 	private Button modelButton;
+	private boolean applied;
 
 	private record IntRow(EditBox box, IntConsumer setter) {
 	}
@@ -72,9 +73,8 @@ public final class TabSkinsConfigScreen extends Screen {
 
 		// 底部按钮
 		int by = this.height - 27;
-		this.addRenderableWidget(Button.builder(Component.literal("保存并重载"), (button) -> this.save(manager)).bounds(this.width / 2 - 155, by, 100, 20).build());
-		this.addRenderableWidget(Button.builder(Component.literal("恢复默认"), (button) -> this.resetDefaults(manager)).bounds(this.width / 2 - 50, by, 100, 20).build());
-		this.addRenderableWidget(Button.builder(Component.literal("取消"), (button) -> this.minecraft.setScreenAndShow(this.parent)).bounds(this.width / 2 + 55, by, 100, 20).build());
+		this.addRenderableWidget(Button.builder(Component.literal("完成"), (button) -> this.finish(manager)).bounds(this.width / 2 - 105, by, 100, 20).build());
+		this.addRenderableWidget(Button.builder(Component.literal("恢复默认"), (button) -> this.resetDefaults(manager)).bounds(this.width / 2 + 5, by, 100, 20).build());
 	}
 
 	private int addCheckbox(String label, int x, int y, boolean value, Consumer<Boolean> setter) {
@@ -111,7 +111,12 @@ public final class TabSkinsConfigScreen extends Screen {
 		return Math.max(min, Math.min(max, value));
 	}
 
-	private void save(OfflineSkinManager manager) {
+	/** 保存副本 → 热重载 → 关闭。applied 防止按钮与 onClose 重复执行。 */
+	private void finish(OfflineSkinManager manager) {
+		if (this.applied) {
+			return;
+		}
+		this.applied = true;
 		for (IntRow row : this.intRows) {
 			try {
 				row.setter().accept(Integer.parseInt(row.box().getValue().trim()));
@@ -127,12 +132,15 @@ public final class TabSkinsConfigScreen extends Screen {
 	private void resetDefaults(OfflineSkinManager manager) {
 		manager.saveConfig(new TabSkinsConfig());
 		OfflineSkinManager.reload();
-		this.work = null; // 重新打开界面读取新配置
+		this.applied = true; // 旧界面关闭时不再把旧副本写回去
 		this.minecraft.setScreenAndShow(new TabSkinsConfigScreen(this.parent));
 	}
 
 	@Override
 	public void onClose() {
-		this.minecraft.setScreenAndShow(this.parent);
+		OfflineSkinManager manager = OfflineSkinManager.get();
+		if (manager != null) {
+			this.finish(manager); // ESC 退出同样自动保存并重载
+		}
 	}
 }
