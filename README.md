@@ -19,7 +19,7 @@
 ## 安装
 
 1. Minecraft 26.4 + Fabric Loader（≥ 0.20.1）
-2. 将 `tabskins-x.y.z.jar` 放入 `mods/` 目录
+2. 将 `tabskins-<版本>-fabric-26.4.jar` 放入 `mods/` 目录
 
 可选：安装 [ModMenu](https://modrinth.com/mod/modmenu) 获得图形化设置界面
 （模组列表 → TabSkins → 设置）。也可直接编辑 `config/tabskins.json`。

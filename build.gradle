@@ -5,6 +5,16 @@ plugins {
 version = project.version
 group = project.group
 
+// 社区惯例产物命名：{名称}-{模组版本}-{平台}-{mc版本}
+base {
+	archivesName = "tabskins-${project.version}-fabric-${project.minecraft_version}"
+}
+
+// archivesName 已含版本号，阻止 jar 再自动追加一次
+tasks.withType(AbstractArchiveTask).configureEach {
+	archiveVersion = ''
+}
+
 loom {
 	splitEnvironmentSourceSets()
 
