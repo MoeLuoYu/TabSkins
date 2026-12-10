@@ -1,0 +1,17 @@
+# Gradle
+.gradle/
+build/
+
+# Loom
+.fabric/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+bin/
+eclipse/
+run/

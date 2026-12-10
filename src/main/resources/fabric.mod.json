@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "tabskins",
+	"version": "${version}",
+	"name": "TabSkins",
+	"description": "像 CustomSkinLoader 一样按玩家名拉取皮肤，强行让离线多人服务器的 Tab 列表显示玩家头像。",
+	"authors": [
+		"MoeLuoYu"
+	],
+	"contact": {
+		"sources": "https://github.com/MoeLuoYu/TabSkins"
+	},
+	"license": "MIT",
+	"icon": "assets/tabskins/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"xyz.moeluoyu.tabskins.TabSkinsMod"
+		],
+		"modmenu": [
+			"xyz.moeluoyu.tabskins.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		{
+			"config": "tabskins.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25"
+	}
+}
